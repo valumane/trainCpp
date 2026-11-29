@@ -1,0 +1,7 @@
+Objectif de ce TP : Faites un logger
+
+Un logger est un composant logiciel permettant d’enregistrer des informations importantes (textes, valeurs, etc.) produits par une application pendant son exécution.
+
+Il permet notamment de garder une trace (une fenêtre glissante) de ce que fait le programme, de détecter et comprendre les erreurs, et de faciliter le débogage. Selon sa configuration, un logger peut enregistrer différents niveaux de messages, par exemple SILENT, INFO, WARNING ou ERROR.
+
+Dans le cadre de ce TP, le logger sera conçu comme une classe C++ ayant pour responsabilité de recevoir des messages et de les enregistrer dans une ou plusieurs destinations, comme la console et/ou un fichier, selon les envies du développeur.
