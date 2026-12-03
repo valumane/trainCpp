@@ -1,0 +1,41 @@
+Mémo sur les templates C++ dans mllist
+
+Dans template <typename T>, T représente le type d’un élément. Pour lire le code de mllist<int>, remplace mentalement T par int. Pour mllist<std::string>, fais la même chose avec std::string. Le parcours des maillons reste identique.
+
+T car; devient int car;
+    La tête contient un entier.
+mllist<T>* cdr; devient mllist<int>* cdr;
+    La suite contient le même type d’éléments que la tête.
+bool search(const T &valeur) const devient bool search(const int &valeur) const
+    La recherche reçoit un entier par référence en lecture seule.
+
+Lire une définition hors de la classe
+
+template <typename T>
+mllist<T> mllist<T>::operator-(const T &valeur) const
+
+La première ligne déclare le nom T pour cette définition. Sur la deuxième ligne, le premier mllist<T> est le type renvoyé. Le préfixe mllist<T>:: indique à quelle classe appartient l’opérateur. Le dernier const indique que l’opération conserve la liste d’origine.
+
+Ce que le type doit permettre
+
+Dans search, l’expression current->car == valeur compare deux éléments de type T. Pour appeler search sur une mllist<Point>, il faut donc que == permette de comparer deux Point. De même, appeler print() exige que std::cout << current->car soit valide pour le type choisi.
+
+Les pointeurs, le destructeur et la récursion relèvent de la liste chaînée. Une version écrite uniquement pour des entiers utiliserait ces mêmes mécanismes.
+
+Construire une liste vide
+
+    mllist() : car(), cdr(nullptr), vide(true) {}
+
+mllist() est le constructeur appelé quand on écrit « mllist<int> liste; ».
+Après les deux-points vient la liste d’initialisation des membres.
+Chaque membre reçoit sa valeur initiale avant l’exécution du corps {}.
+
+    car()          Initialise la tête selon son type (0 pour int,
+                   une chaîne vide pour std::string).
+    cdr(nullptr)   Indique qu’il n’y a aucun maillon suivant.
+    vide(true)     Indique que la liste contient zéro élément.
+
+Par exemple, mllist<int> liste; et mllist<int> liste(0); ont toutes
+les deux car égal à 0 et cdr égal à nullptr. Dans la première, vide vaut
+true et la longueur vaut 0. Dans la seconde, vide vaut false et la
+longueur vaut 1. Le zéro est alors un élément de la liste.
