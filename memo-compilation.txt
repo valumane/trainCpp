@@ -1,0 +1,18 @@
+Compiler avec les avertissements de g++
+
+Depuis le dossier tp1-base/conteneur, compiler avec cette commande :
+
+    g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp -o main.out
+
+Si la compilation réussit, lancer le programme :
+
+    ./main.out
+
+    -std=c++17    Utilise le standard C++17.
+    -Wall         Active de nombreux avertissements courants, par exemple
+                  si une fonction doit renvoyer une valeur et oublie le return.
+    -Wextra       Ajoute des vérifications, par exemple sur les paramètres
+                  inutilisés quand -Wall est aussi activé.
+    -Wpedantic    Signale notamment les extensions de g++ qui sortent du
+                  standard choisi. On peut aussi écrire -pedantic, sans s.
+    -o main.out   Donne à l'exécutable le nom main.out.
