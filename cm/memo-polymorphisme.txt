@@ -1,0 +1,75 @@
+Mémo de contrôle — Le polymorphisme en C++
+Cours associé : CM05-polymorphisme-methodes-virtuelles-classes-abstraites.pdf
+
+Quelle méthode sera appelée ? (pages 4 à 10 du PDF)
+
+Une fonction reçoit une référence Instrument&. On lui passe une Flute,
+puis un Piano. Si jouer() est virtuelle, le même appel instrument.jouer()
+exécute la version de l'objet reçu. C'est la liaison tardive.
+
+Exemple à tester dans main.cpp
+
+#include <iostream>
+
+class Instrument {
+public:
+    virtual void jouer() const = 0;
+    virtual ~Instrument() = default;
+};
+
+class Flute : public Instrument {
+public:
+    void jouer() const override { std::cout << "Flute\n"; }
+};
+
+class Piano : public Instrument {
+public:
+    void jouer() const override { std::cout << "Piano\n"; }
+};
+
+void faireJouer(const Instrument& instrument) {
+    instrument.jouer();
+}
+
+int main() {
+    Flute flute;
+    Piano piano;
+    faireJouer(flute);  // affiche Flute
+    faireJouer(piano);  // affiche Piano
+
+    Instrument* p = &flute;
+    p->jouer();         // affiche Flute, comme (*p).jouer()
+}
+
+Comment lire le code
+
+• « public Instrument » signifie qu'une Flute peut être utilisée comme
+  un Instrument. Dans faireJouer(flute), la référence désigne toujours la
+  flûte d'origine. Le cours appelle cette conversion un upcast.
+• « virtual » permet de choisir la méthode d'après le type réel de l'objet.
+  Dans le dernier appel, p est déclaré Instrument*, mais pointe vers une
+  Flute. L'appel exécute donc Flute::jouer().
+• « = 0 » déclare jouer() virtuelle pure. Instrument est alors abstraite.
+  On peut déclarer Instrument* p. Écrire Instrument i; échoue à la compilation.
+• « override » demande au compilateur de vérifier la redéfinition.
+  Pour le tester, enlève le const dans Flute en gardant override. Tu obtiens
+  une erreur car jouer() dans Instrument est déclarée const.
+
+Deux pièges du cours
+
+1. Passage par valeur (pages 32 à 35). Si Base est une classe concrète,
+   un paramètre « Base b » copie seulement la partie Base d'un objet dérivé.
+   C'est le découpage d'objet (slicing). Pour travailler sur l'objet
+   d'origine, utilise « const Base& b » en lecture ou « Base& b » pour
+   le modifier.
+
+2. Destructeur virtuel (à partir de la page 36). Si tu écris
+   « Instrument* p = new Flute; », le destructeur virtuel permet à
+   « delete p; » d'appeler ~Flute(), puis ~Instrument(). Dans l'exemple
+   du main, flute est une variable locale détruite automatiquement.
+
+Où le revoir dans ton TP6
+
+Dans ../tp6-parsing/ligne_commande.cpp, cherche « class Aide », puis
+« commande->executer ». Pour l'option -h, le pointeur a pour type
+const Commande*, l'objet est une Aide, et Aide::executer() affiche l'aide.
